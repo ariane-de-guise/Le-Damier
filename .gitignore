@@ -1,0 +1,9 @@
+# Sortie de compilation ESP-IDF
+build/
+
+# Composants téléchargés par le gestionnaire (restaurés via dependencies.lock)
+managed_components/
+
+# Configuration locale : contient le SSID et le mot de passe Wi-Fi
+sdkconfig
+sdkconfig.old

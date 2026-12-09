@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Damier ChatGPT - Connexion</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="page-login">
+<main class="carte login">
+  <h1>Damier ChatGPT</h1>
+  <p class="sous-titre">Tableau de bord du maître du jeu</p>
+  <!--MESSAGE-->
+  <form method="post" action="/login">
+    <label for="mdp">Mot de passe</label>
+    <input id="mdp" name="mot_de_passe" type="password" maxlength="64"
+           autocomplete="current-password" required autofocus>
+    <button type="submit" class="bouton principal">Se connecter</button>
+  </form>
+  <p class="note">Accès réservé au maître du jeu : les joueurs ne doivent pas
+  envoyer de commandes au damier.</p>
+</main>
+</body>
+</html>

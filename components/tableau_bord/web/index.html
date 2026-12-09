@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Damier ChatGPT - Tableau de bord</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="entete">
+  <div>
+    <h1>Damier ChatGPT</h1>
+    <p class="sous-titre">Tableau de bord du maître du jeu</p>
+  </div>
+  <div class="entete-droite">
+    <span id="connexion" class="pastille hors-ligne"><span class="point"></span><span id="connexion-texte">Connexion...</span></span>
+    <form method="post" action="/logout">
+      <button type="submit" class="bouton discret">Se déconnecter</button>
+    </form>
+  </div>
+</header>
+
+<main class="grille">
+  <section class="carte enigme">
+    <h2>Énigme en cours</h2>
+    <p class="numero"><span id="enigme-num">-</span> <span class="sur">/ <span id="enigme-nb">3</span></span></p>
+    <p id="enigme-texte" class="texte-enigme">En attente de l'ESP32...</p>
+    <div class="barre"><div id="barre-reussies" class="barre-reussies"></div><div id="barre-passees" class="barre-passees"></div></div>
+    <div class="ligne-etat">
+      <span class="chrono" title="Temps sur l'énigme">&#9201; <span id="chrono">00:00</span></span>
+      <span id="phase" class="phase">...</span>
+    </div>
+    <p class="lien-enonce"><a href="#enonce">Voir l'énigme &darr;</a></p>
+  </section>
+
+  <section class="carte retroaction">
+    <h2>Rétroaction</h2>
+    <div class="leds">
+      <div class="led-ligne"><span id="led-verte" class="led verte"></span>LED verte</div>
+      <div class="led-ligne"><span id="led-rouge" class="led rouge"></span>LED rouge</div>
+    </div>
+  </section>
+
+  <section class="carte plateau-carte">
+    <h2>Plateau en direct</h2>
+    <div class="plateau-cadre">
+      <div class="lettres"><span></span><span>A</span><span>B</span><span>C</span><span>D</span></div>
+      <div class="plateau-avec-chiffres">
+        <div class="chiffres"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+        <div id="plateau" class="plateau"></div>
+      </div>
+    </div>
+    <p class="legende"><span class="mini-pion"></span> pion détecté
+      <span class="mini-pion fantome"></span> position de départ à placer</p>
+  </section>
+
+  <section class="carte historique-carte">
+    <h2>Historique</h2>
+    <ol id="historique" class="historique"></ol>
+  </section>
+
+  <section class="carte commandes">
+    <h2>Commandes &rarr; ESP32</h2>
+    <button class="bouton" data-commande="reinitialiser">&#8634; Réinitialiser l'énigme</button>
+    <button id="bouton-suivante" class="bouton" data-commande="suivante">&#9197; Passer à l'énigme suivante</button>
+    <button id="bouton-indice" class="bouton indice" data-commande="indice">&#128161; Envoyer un indice</button>
+    <button class="bouton discret" data-commande="nouvelle_partie"
+            data-confirmer="Recommencer toute la partie ?">Nouvelle partie</button>
+    <div id="indice-boite" class="indice-boite cache">
+      <p class="indice-titre">Indice à lire aux joueurs :</p>
+      <p id="indice-texte"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="carte pied">
+  <div>
+    <p class="pied-titre">Score de la partie</p>
+    <p class="score"><span id="score">0</span> / <span id="score-nb">3</span> énigmes réussies</p>
+    <p class="score-passees"><span id="passees">0</span> énigme(s) passée(s)</p>
+  </div>
+  <div class="pied-droite">
+    <p>Mise à jour en direct (WebSocket)</p>
+    <p>Accès protégé par mot de passe</p>
+  </div>
+</footer>
+
+<section id="enonce" class="carte enonce">
+  <h2>Énigme <span id="enonce-num">-</span> : <span id="enonce-titre"></span></h2>
+  <p id="enonce-vide" class="pale">L'énigme s'affichera ici quand la partie commencera.</p>
+  <div id="enonce-contenu" class="cache">
+    <blockquote id="enonce-chatgpt" class="chatgpt"></blockquote>
+    <p id="enonce-question" class="question"></p>
+    <p id="enonce-indice" class="indice-feuille"></p>
+    <div id="enonce-fichiers" class="fichiers"></div>
+    <p id="enonce-reponse" class="reponse"></p>
+  </div>
+</section>
+
+<div id="message" class="message cache"></div>
+</body>
+</html>

@@ -1,0 +1,4 @@
+## Dépendance téléchargée automatiquement par idf.py (gestionnaire de
+## composants ESP-IDF) dans le dossier managed_components/.
+dependencies:
+  espressif/mdns: ">=1.4.0"

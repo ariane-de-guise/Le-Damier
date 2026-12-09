@@ -1,0 +1,39 @@
+menu "Damier - Wi-Fi et tableau de bord"
+
+    choice DAMIER_WIFI_MODE
+        prompt "Mode Wi-Fi"
+        default DAMIER_WIFI_STATION
+        help
+            Station : l'ESP32 se connecte au reseau Wi-Fi de la salle.
+            Point d'acces : l'ESP32 cree son propre reseau Wi-Fi (utile
+            quand aucun reseau WPA2-Personnel n'est disponible).
+
+        config DAMIER_WIFI_STATION
+            bool "Station (se connecter a un reseau existant)"
+        config DAMIER_WIFI_POINT_ACCES
+            bool "Point d'acces (creer son propre reseau)"
+    endchoice
+
+    config DAMIER_WIFI_SSID
+        string "Nom du reseau Wi-Fi (SSID)"
+        default "Damier-ChatGPT"
+        help
+            Station : reseau auquel se connecter.
+            Point d'acces : nom du reseau cree par l'ESP32.
+
+    config DAMIER_WIFI_MOT_DE_PASSE
+        string "Mot de passe Wi-Fi (WPA2, 8 caracteres minimum)"
+        default "libere-moi"
+
+    config DAMIER_NOM_HOTE
+        string "Nom mDNS (adresse <nom>.local)"
+        default "damier"
+
+    config DAMIER_MOT_DE_PASSE_WEB
+        string "Mot de passe du tableau de bord (maitre du jeu)"
+        default "maitre-du-jeu"
+        help
+            Demande a l'ouverture de http://damier.local. A changer avant
+            d'utiliser le damier dans une vraie salle.
+
+endmenu

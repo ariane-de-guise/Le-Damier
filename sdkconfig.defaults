@@ -1,0 +1,18 @@
+# Valeurs de base du projet (utilisées si sdkconfig est supprimé).
+CONFIG_IDF_TARGET="esp32"
+
+# ESP32-WROVER : 4 Mo de flash. Le Wi-Fi + serveur Web dépassent 1 Mo :
+# partition d'application de 1,5 Mo.
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y
+
+# Tableau de bord : WebSocket + vérification de la session avant
+# d'accepter la connexion WebSocket.
+CONFIG_HTTPD_WS_SUPPORT=y
+CONFIG_HTTPD_WS_PRE_HANDSHAKE_CB_SUPPORT=y
+CONFIG_HTTPD_WS_POST_HANDSHAKE_CB_SUPPORT=y
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=2048
+CONFIG_LWIP_MAX_SOCKETS=16
+
+# Boucle du jeu (app_main) : printf + historique.
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=6144
