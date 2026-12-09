@@ -74,11 +74,27 @@ LED rouge : GPIO 26 -> patte longue, patte courte -> 220 ohms -> GND.
 
 ## Configurer le Wi-Fi et le mot de passe
 
+Le fichier `sdkconfig` (qui contient le nom et le mot de passe du Wi-Fi)
+**n'est pas dans le dépôt**. Après un clone, la première compilation le
+recrée à partir de `sdkconfig.defaults` et des valeurs par défaut
+ci-dessous : il faut donc régler le Wi-Fi une fois sur chaque ordinateur.
+
+### 1. Ouvrir le menu de configuration
+
+En ligne de commande (terminal ESP-IDF) :
+
 ```
+idf.py set-target esp32
 idf.py menuconfig
 ```
 
-Menu **Damier - Wi-Fi et tableau de bord** :
+Avec l'extension ESP-IDF de VS Code : bouton **SDK Configuration Editor**
+(icône d'engrenage dans la barre du bas), puis chercher « Damier ».
+
+### 2. Remplir le menu « Damier - Wi-Fi et tableau de bord »
+
+Dans `menuconfig` : flèches pour se déplacer, Entrée pour ouvrir une
+option, `S` pour enregistrer, `Q` pour quitter.
 
 | Option | Défaut | Rôle |
 |--------|--------|------|
@@ -88,12 +104,44 @@ Menu **Damier - Wi-Fi et tableau de bord** :
 | Nom mDNS | `damier` | adresse `http://damier.local` |
 | Mot de passe du tableau de bord | `maitre-du-jeu` | demandé à la connexion |
 
-Le réseau doit être en WPA2/WPA3-Personnel (un partage de connexion de
-cellulaire fonctionne). Les réseaux d'école en WPA2-Entreprise ne
-fonctionnent pas : utiliser alors le mode Point d'accès.
+Changer le mot de passe du tableau de bord avant d'utiliser le damier
+avec de vrais joueurs.
 
-Au démarrage, le moniteur série affiche l'adresse :
+### 3. Choisir le mode
+
+**Station** (rejoindre un réseau existant) :
+
+- le SSID doit être écrit exactement (majuscules et espaces comptent) ;
+- le réseau doit être en **2,4 GHz** (l'ESP32 ne voit pas le 5 GHz) ;
+- le réseau doit être en WPA2/WPA3-Personnel. Un partage de connexion
+  de cellulaire fonctionne. Les réseaux d'école en WPA2-Entreprise ne
+  fonctionnent pas : utiliser alors le mode Point d'accès ;
+- l'ordinateur ou le téléphone du maître du jeu doit être sur le même
+  réseau.
+
+**Point d'accès** (l'ESP32 crée son propre réseau) :
+
+- se connecter au réseau dont le nom est le SSID choisi, avec le mot de
+  passe Wi-Fi choisi (4 appareils maximum) ;
+- ouvrir `http://damier.local`, ou `http://192.168.4.1` si `.local` ne
+  fonctionne pas ;
+- ce réseau n'a pas accès à Internet : c'est normal.
+
+### 4. Compiler, téléverser et vérifier
+
+Recompiler et téléverser (voir plus bas). Au démarrage, le moniteur
+série affiche l'adresse :
 `*** Tableau de bord : http://damier.local  (ou http://192.168.x.x) ***`
+
+En cas d'échec, le moniteur affiche la raison (`Wi-Fi perdu (raison ...)`).
+Si le réseau est introuvable, il affiche la liste des réseaux que
+l'ESP32 voit vraiment, pour vérifier le nom et la bande.
+
+`damier.local` ne fonctionne pas sur certains Android et certains
+réseaux : utiliser alors l'adresse `192.168.x.x` affichée.
+
+> Ne pas ajouter `sdkconfig` au dépôt : il contient le mot de passe
+> Wi-Fi en clair. Il est exclu par `.gitignore`.
 
 ## Compiler et téléverser
 
